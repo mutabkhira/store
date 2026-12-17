@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُتَبَخِّرَه | بوتيك العود والبخور والجلابيات الفاخرة</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Aref Ruqaa (Calligraphy) & Tajawal (Clean Arabic UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #0e0e0c;
+      --card-dark: #151411;
+      --gold-light: #f3d270;
+      --gold-mid: #d6a944;
+      --gold-dark: #9e8238;
+      --gold-border: rgba(197, 160, 68, 0.35);
+      --text-cream: #e8d5a3;
+      --text-muted: #9e9788;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      /* Subtle diamond dot pattern + warm top radial glow */
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(214, 169, 68, 0.16) 0%, rgba(14, 14, 12, 0) 55%),
+        radial-gradient(rgba(197, 160, 68, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+      font-family: 'Tajawal', sans-serif;
+      color: #f5f1e6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .font-calligraphy {
+      font-family: 'Aref Ruqaa', serif;
+    }
+
+    /* Gold Gradient Brand Title */
+    .gold-text-gradient {
+      background: linear-gradient(180deg, #f7dc84 0%, #e4bd54 45%, #c89d3a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 4px 18px rgba(214, 169, 68, 0.25));
+    }
+
+    /* Fading horizontal divider lines */
+    .fade-line-right {
+      height: 1px;
+      background: linear-gradient(to left, rgba(214, 169, 68, 0.55), rgba(214, 169, 68, 0));
+    }
+
+    .fade-line-left {
+      height: 1px;
+      background: linear-gradient(to right, rgba(214, 169, 68, 0.55), rgba(214, 169, 68, 0));
+    }
+
+    /* Logo emblem glow */
+    .logo-emblem {
+      background: radial-gradient(circle at 50% 35%, #1d1b15 0%, #100f0c 100%);
+      border: 1px solid rgba(158, 130, 56, 0.85);
+      box-shadow:
+        0 0 0 5px rgba(214, 169, 68, 0.06),
+        0 0 28px rgba(214, 169, 68, 0.18),
+        inset 0 0 12px rgba(214, 169, 68, 0.08);
+    }
+
+    /* Featured Description Card with corner brackets */
+    .featured-card {
+      background: rgba(21, 20, 17, 0.92);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .corner-bracket {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(214, 169, 68, 0.55);
+      pointer-events: none;
+    }
+    .corner-tl {
+      top: 8px;
+      left: 8px;
+      border-top: 1.5px solid rgba(214, 169, 68, 0.55);
+      border-left: 1.5px solid rgba(214, 169, 68, 0.55);
+      border-top-left-radius: 5px;
+    }
+    .corner-tr {
+      top: 8px;
+      right: 8px;
+      border-top: 1.5px solid rgba(214, 169, 68, 0.55);
+      border-right: 1.5px solid rgba(214, 169, 68, 0.55);
+      border-top-right-radius: 5px;
+    }
+    .corner-bl {
+      bottom: 8px;
+      left: 8px;
+      border-bottom: 1.5px solid rgba(214, 169, 68, 0.55);
+      border-left: 1.5px solid rgba(214, 169, 68, 0.55);
+      border-bottom-left-radius: 5px;
+    }
+    .corner-br {
+      bottom: 8px;
+      right: 8px;
+      border-bottom: 1.5px solid rgba(214, 169, 68, 0.55);
+      border-right: 1.5px solid rgba(214, 169, 68, 0.55);
+      border-bottom-right-radius: 5px;
+    }
+
+    /* Primary Gold Button */
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d270 0%, #e0b74d 50%, #c89d3a 100%);
+      box-shadow:
+        0 8px 24px rgba(214, 169, 68, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 28px rgba(214, 169, 68, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      filter: brightness(1.03);
+    }
+    .btn-gold:active {
+      transform: translateY(0px) scale(0.985);
+    }
+
+    /* Secondary Dark Buttons */
+    .btn-dark {
+      background: #171613;
+      border: 1px solid var(--gold-border);
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-dark:hover {
+      transform: translateY(-2px);
+      border-color: rgba(214, 169, 68, 0.65);
+      background: #1e1c17;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    .btn-dark:active {
+      transform: translateY(0px) scale(0.985);
+    }
+
+    /* Subtle entrance animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-in {
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; opacity: 0; }
+    .delay-2 { animation-delay: 0.16s; opacity: 0; }
+    .delay-3 { animation-delay: 0.24s; opacity: 0; }
+    .delay-4 { animation-delay: 0.32s; opacity: 0; }
+    .delay-5 { animation-delay: 0.40s; opacity: 0; }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, #211e16 0%, #16140f 100%);
+      border: 1px solid rgba(214, 169, 68, 0.7);
+      color: #f3d270;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 16px rgba(214, 169, 68, 0.15);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      z-index: 100;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Mobile-First Container -->
+  <main class="w-full max-w-[440px] px-[18px] py-[28px] flex flex-col items-center gap-6">
+
+    <!-- 1. Header / Logo Section -->
+    <header class="w-full flex flex-col items-center text-center animate-in">
+      <!-- Circular Emblem -->
+      <div class="logo-emblem w-[76px] h-[76px] rounded-full flex items-center justify-center mb-5">
+        <!-- Refined Gold Incense Burner (مبخرة) SVG -->
+        <svg class="w-9 h-9 text-[#e4bd54]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Smoke wisps -->
+          <path d="M24 14c0-2.5 2-3.5 2-5.5" opacity="0.85" />
+          <path d="M19.5 15c0-1.8 1.2-2.6 1.2-4" opacity="0.6" />
+          <path d="M28.5 15c0-1.8 1.2-2.6 1.2-4" opacity="0.6" />
+          <!-- Top bowl rim -->
+          <path d="M14 19h20l-2.5 5.5H16.5L14 19z" fill="rgba(228,189,84,0.12)" />
+          <!-- Decorative prongs -->
+          <path d="M16 19l-1-2.5" />
+          <path d="M32 19l1-2.5" />
+          <path d="M24 19v-2.5" />
+          <!-- Stem -->
+          <path d="M20 24.5l1.5 6h5l1.5-6" />
+          <path d="M19 30.5h10" />
+          <!-- Base -->
+          <path d="M18 30.5l-3.5 7.5h19L30 30.5" fill="rgba(228,189,84,0.08)" />
+          <path d="M12.5 38h23" />
+        </svg>
+      </div>
+
+      <!-- Brand Title with flanking horizontal lines -->
+      <div class="w-full flex items-center justify-center gap-4 mb-2">
+        <div class="fade-line-right flex-1 max-w-[54px]"></div>
+        <h1 class="font-calligraphy gold-text-gradient text-[54px] leading-[1.15] font-bold tracking-wide select-none">
+          مُتَبَخِّرَه
+        </h1>
+        <div class="fade-line-left flex-1 max-w-[54px]"></div>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="text-[#b9a87c] text-[14px] sm:text-[15px] font-medium tracking-wide mt-1">
+        بوتيك العود والبخور والجلابيات الفاخرة
+      </p>
+    </header>
+
+    <!-- 2. Featured Description Card -->
+    <section class="featured-card w-full rounded-[16px] px-6 py-7 text-center animate-in delay-1">
+      <!-- Corner Brackets -->
+      <span class="corner-bracket corner-tl"></span>
+      <span class="corner-bracket corner-tr"></span>
+      <span class="corner-bracket corner-bl"></span>
+      <span class="corner-bracket corner-br"></span>
+
+      <!-- Top Tiny Gold Icons -->
+      <div class="flex items-center justify-center gap-3.5 mb-3.5 text-[#d6a944]">
+        <!-- Mini Incense Burner -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6V4" />
+          <path d="M9 7V5.5" opacity="0.7" />
+          <path d="M15 7V5.5" opacity="0.7" />
+          <path d="M6 10h12l-1.5 3.5h-9L6 10z" />
+          <path d="M9 13.5L7.5 19h9L15 13.5" />
+          <path d="M6.5 19h11" />
+        </svg>
+
+        <!-- Small Diamond Dot -->
+        <span class="w-1.5 h-1.5 bg-[#d6a944] rotate-45 inline-block opacity-85"></span>
+
+        <!-- Mini Jalabiya / Robe -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 4l3 2.5L15 4l4 2.5-1.5 3.5-2.5-1.2V20H9V8.8L6.5 10 5 6.5 9 4z" />
+          <path d="M12 6.5v3.5" opacity="0.75" />
+        </svg>
+      </div>
+
+      <!-- Heading -->
+      <h2 class="text-[#e8d5a3] text-[22px] font-bold mb-2.5">
+        أناقة تفيض بالطيب
+      </h2>
+
+      <!-- Paragraph -->
+      <p class="text-[#9e9788] text-[14px] leading-[1.85] max-w-[330px] mx-auto">
+        تشكيلة منتقاة بعناية تجمع بين فخامة الجلابيات المطرزة وأصالة العود والبخور الملكي لإطلالة استثنائية.
+      </p>
+    </section>
+
+    <!-- 3. Primary Links Stack -->
+    <div class="w-full flex flex-col gap-3.5">
+
+      <!-- Primary Gold Button: Store Location -->
+      <a
+        href="https://www.google.com/maps?q=27.4021299,41.5907460&entry=gps&shh=CAE&lucs=,94231188,100821559,100849095,100804976,100838877,121816461,100850375,100798797,100848087&g_st=ic"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-gold w-full rounded-[16px] px-4 py-3.5 flex items-center justify-between animate-in delay-2"
+        aria-label="موقع المحل - اضغط للوصول عبر خرائط قوقل"
+      >
+        <div class="flex items-center gap-3.5">
+          <!-- Right Icon Badge -->
+          <div class="w-[46px] h-[46px] rounded-[13px] bg-black/10 border border-black/10 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-[#1a160c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <!-- Text -->
+          <div class="text-right">
+            <div class="text-[#1a160c] text-[17px] font-bold leading-snug">موقع المحل</div>
+            <div class="text-[#3b3218] text-[12.5px] font-medium mt-0.5">اضغط للوصول عبر خرائط قوقل</div>
+          </div>
+        </div>
+
+        <!-- Left Chevron -->
+        <svg class="w-5 h-5 text-[#1a160c] opacity-80 shrink-0 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- Secondary Dark Button: TikTok -->
+      <a
+        href="https://www.tiktok.com/@matabkhr.ah"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-dark w-full rounded-[16px] px-4 py-3.5 flex items-center justify-between animate-in delay-3"
+        aria-label="تيك توك @matabkhr.ah"
+      >
+        <div class="flex items-center gap-3.5">
+          <!-- Right Icon Badge -->
+          <div class="w-[46px] h-[46px] rounded-[13px] bg-[#211e16] border border-[#c5a044]/30 flex items-center justify-center shrink-0">
+            <!-- TikTok SVG Icon -->
+            <svg class="w-5 h-5 text-[#e4bd54]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </div>
+          <!-- Text -->
+          <div class="text-right">
+            <div class="text-[#f5f1e6] text-[17px] font-bold leading-snug">تيك توك</div>
+            <div class="text-[#a8986e] text-[12.5px] font-medium mt-0.5 text-right" dir="ltr">@matabkhr.ah</div>
+          </div>
+        </div>
+
+        <!-- Left Chevron -->
+        <svg class="w-5 h-5 text-[#d6a944] opacity-85 shrink-0 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </a>
+
+    </div>
+
+    <!-- 4. Bottom Utility Buttons Row -->
+    <div class="w-full grid grid-cols-2 gap-3 animate-in delay-4">
+      <!-- Right Button: Copy Link -->
+      <button
+        id="copyBtn"
+        type="button"
+        class="btn-dark rounded-[12px] py-3 px-3 flex items-center justify-center gap-2 text-[#e8d5a3] text-[13.5px] font-medium cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-[#d6a944] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span>نسخ رابط الصفحة</span>
+      </button>
+
+      <!-- Left Button: Share Boutique -->
+      <button
+        id="shareBtn"
+        type="button"
+        class="btn-dark rounded-[12px] py-3 px-3 flex items-center justify-center gap-2 text-[#e8d5a3] text-[13.5px] font-medium cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-[#d6a944] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span>مشاركة البوتيك</span>
+      </button>
+    </div>
+
+    <!-- 5. Footer -->
+    <footer class="w-full flex items-center justify-center gap-3 mt-4 animate-in delay-5">
+      <div class="fade-line-right flex-1 max-w-[44px] opacity-60"></div>
+      <p class="text-[#766e5c] text-[11.5px] font-medium tracking-wide whitespace-nowrap">
+        مُتَبَخِّرَه &bull; بوتيك الجلابيات والعود
+      </p>
+      <div class="fade-line-left flex-1 max-w-[44px] opacity-60"></div>
+    </footer>
+
+  </main>
+
+  <!-- Floating Gold Toast Notification -->
+  <div id="toast" role="status" aria-live="polite">
+    <svg class="w-4 h-4 text-[#f3d270]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">تم نسخ الرابط بنجاح</span>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function copyCurrentUrl() {
+      const url = window.location.href;
+      // Use fallback execCommand for maximum compatibility inside iframes/mobile webviews
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ الرابط بنجاح');
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url)
+            .then(() => showToast('تم نسخ الرابط بنجاح'))
+            .catch(() => showToast('تعذر نسخ الرابط'));
+        } else {
+          showToast('تعذر نسخ الرابط');
+        }
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    copyBtn.addEventListener('click', copyCurrentUrl);
+
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'مُتَبَخِّرَه | بوتيك العود والبخور والجلابيات الفاخرة',
+        text: 'تشكيلة منتقاة بعناية تجمع بين فخامة الجلابيات المطرزة وأصالة العود والبخور الملكي.',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {
+          // If user cancels share, do nothing; otherwise fallback to copy
+          if (err.name !== 'AbortError') {
+            copyCurrentUrl();
+          }
+        }
+      } else {
+        copyCurrentUrl();
+      }
+    });
+  </script>
+</body>
+</html>
